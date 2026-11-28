@@ -10,6 +10,7 @@ import { GlobalModals } from '@/components/modals/GlobalModals';
 export function AppLayout() {
   const [mobileOpened, { toggle: toggleMobile, close: closeMobile }] = useDisclosure(false);
   const [collapsed, setCollapsed] = useLocalStorage({ key: 'cockpit-sidebar-collapsed', defaultValue: false });
+  const [navHidden, setNavHidden] = useLocalStorage({ key: 'cockpit-sidebar-hidden', defaultValue: false });
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -19,7 +20,7 @@ export function AppLayout() {
   return (
     <AppShell
       header={{ height: 60 }}
-      navbar={{ width: collapsed ? 72 : 248, breakpoint: 'sm', collapsed: { mobile: !mobileOpened } }}
+      navbar={{ width: collapsed ? 72 : 248, breakpoint: 'sm', collapsed: { mobile: !mobileOpened, desktop: navHidden } }}
       padding={0}
       styles={{
         navbar: { background: '#fbfaf7', borderColor: 'var(--app-border)', transition: 'width 180ms ease' },
@@ -28,7 +29,7 @@ export function AppLayout() {
       }}
     >
       <AppShell.Header>
-        <Topbar mobileOpened={mobileOpened} toggleMobile={toggleMobile} />
+        <Topbar mobileOpened={mobileOpened} toggleMobile={toggleMobile} navHidden={navHidden} toggleNav={() => setNavHidden((h) => !h)} />
       </AppShell.Header>
       <AppShell.Navbar>
         <Sidebar collapsed={collapsed && !mobileOpened} onToggle={() => setCollapsed((c) => !c)} onNavigate={closeMobile} />
