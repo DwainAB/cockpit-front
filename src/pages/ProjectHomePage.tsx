@@ -8,9 +8,16 @@ import { AgentStack, PageHeader, SectionCard, StatCard } from '@/components/ui';
 import { useProject } from '@/hooks/useProject';
 import { useKpis } from '@/store/selectors';
 import { useUi } from '@/store/ui';
+import DiagnoskinHomePage from './DiagnoskinHomePage';
 
-/** Accueil d'un projet. Les projets limités à la communication s'ouvrent directement dessus. */
+/** Accueil d'un projet. Diagnoskin a son propre accueil ; les projets limités à la communication s'ouvrent directement dessus. */
 export default function ProjectHomePage() {
+  const project = useProject()!;
+  if (project.modules.includes('diagnoskin')) return <DiagnoskinHomePage />;
+  return <RestaurantProjectHome />;
+}
+
+function RestaurantProjectHome() {
   const project = useProject()!;
   const k = useKpis(project.id);
   const openModal = useUi((s) => s.openModal);

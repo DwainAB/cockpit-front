@@ -9,7 +9,15 @@ const sectionLabels: Record<string, string> = {
   production: 'Production des sites',
   communication: 'Communication',
   finance: 'Finance',
+  pharmacies: 'Pharmacies',
+  analyses: 'Analyses',
+  questionnaires: 'Questionnaires',
+  discussions: 'Discussions',
 };
+
+/** Les entités Diagnoskin ne sont pas dans le store : libellés génériques. */
+const diagnoskinCrumb = (section: string, id: string) =>
+  section === 'pharmacies' ? 'Fiche pharmacie' : section === 'questionnaires' ? (id === 'nouveau' ? 'Nouveau questionnaire' : 'Questionnaire') : undefined;
 
 /** Fil d'Ariane déduit de l'URL, avec les noms réels des entités. */
 export function Breadcrumb() {
@@ -27,12 +35,16 @@ export function Breadcrumb() {
         label:
           (parts[2] === 'communication'
             ? contents.find((c) => c.id === parts[3])?.title
+            : parts[2] === 'discussions'
+              ? (conversations.find((c) => c.id === parts[3])?.title ?? meetings.find((m) => m.id === parts[3])?.title)
             : parts[2] === 'production'
               ? parts[3] === 'nouveau'
                 ? 'Nouveau formulaire'
                 : drafts.find((d) => d.id === parts[3])?.answers.name
-              : restaurants.find((r) => r.id === parts[3])?.name) ?? 'Introuvable',
+              : (diagnoskinCrumb(parts[2], parts[3]) ?? restaurants.find((r) => r.id === parts[3])?.name)) ?? 'Introuvable',
+        to: parts[4] ? `/p/${parts[1]}/${parts[2]}/${parts[3]}` : undefined,
       });
+    if (parts[4] === 'modifier') crumbs.push({ label: 'Modification' });
   } else if (parts[0] === 'settings') {
     crumbs.push({ label: 'Paramètres' });
   } else {

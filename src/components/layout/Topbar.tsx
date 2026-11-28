@@ -1,6 +1,6 @@
-import { ActionIcon, Avatar, Box, Burger, Button, Group, Kbd, Menu, Text, UnstyledButton } from '@mantine/core';
+import { ActionIcon, Avatar, Box, Burger, Button, Group, Kbd, Menu, Text, Tooltip, UnstyledButton } from '@mantine/core';
 import { spotlight } from '@mantine/spotlight';
-import { IconBuildingStore, IconChevronDown, IconMessagePlus, IconUsersGroup, IconListCheck, IconLogout, IconPlus, IconRefresh, IconSearch, IconSettings, IconBulb } from '@tabler/icons-react';
+import { IconLayoutSidebarLeftCollapse, IconLayoutSidebarLeftExpand, IconBuildingStore, IconChevronDown, IconMessagePlus, IconUsersGroup, IconListCheck, IconLogout, IconPlus, IconRefresh, IconSearch, IconSettings, IconBulb } from '@tabler/icons-react';
 import { useNavigate } from 'react-router-dom';
 import { paths } from '@/core';
 import { api } from '@/api';
@@ -11,7 +11,15 @@ import { notifyInfo } from '@/lib/notify';
 import { Breadcrumb } from './Breadcrumb';
 import { NotificationsMenu } from './NotificationsMenu';
 
-export function Topbar({ mobileOpened, toggleMobile }: { mobileOpened: boolean; toggleMobile: () => void }) {
+interface TopbarProps {
+  mobileOpened: boolean;
+  toggleMobile: () => void;
+  /** Menu de gauche masqué (ordinateur) : plus de place pour le contenu. */
+  navHidden: boolean;
+  toggleNav: () => void;
+}
+
+export function Topbar({ mobileOpened, toggleMobile, navHidden, toggleNav }: TopbarProps) {
   const openModal = useUi((s) => s.openModal);
   const profile = useStore((s) => s.settings.profile);
   const navigate = useNavigate();
@@ -22,6 +30,11 @@ export function Topbar({ mobileOpened, toggleMobile }: { mobileOpened: boolean; 
     <Group h="100%" px={{ base: 'sm', sm: 'lg' }} justify="space-between" wrap="nowrap" gap="sm">
       <Group gap="sm" wrap="nowrap" style={{ minWidth: 0 }}>
         <Burger opened={mobileOpened} onClick={toggleMobile} hiddenFrom="sm" size="sm" aria-label="Menu" />
+        <Tooltip label={navHidden ? 'Afficher le menu' : 'Masquer le menu'}>
+          <ActionIcon variant="subtle" color="gray" onClick={toggleNav} visibleFrom="sm" aria-label={navHidden ? 'Afficher le menu' : 'Masquer le menu'}>
+            {navHidden ? <IconLayoutSidebarLeftExpand size={18} /> : <IconLayoutSidebarLeftCollapse size={18} />}
+          </ActionIcon>
+        </Tooltip>
         <Breadcrumb />
       </Group>
 

@@ -4,6 +4,7 @@ import { IconMessages, IconMessagePlus, IconUsersGroup } from '@tabler/icons-rea
 import { useNavigate, useParams } from 'react-router-dom';
 import { paths } from '@/core';
 import { ConversationContext, ConversationThread } from '@/components/discussions/ConversationThread';
+import { QuestionnaireDesignPanel } from '@/components/diagnoskin/QuestionnaireDesign';
 import { MeetingPanel, MeetingThread } from '@/components/discussions/MeetingThread';
 import { ThreadList } from '@/components/discussions/ThreadList';
 import { EmptyState } from '@/components/ui';
@@ -27,8 +28,17 @@ export default function DiscussionsPage() {
 
   const hasThread = !!(conversation || meeting);
   const onBack = showList ? undefined : () => navigate(paths.discussions(undefined, projectId));
-  const panelTitle = meeting ? 'Compte rendu' : 'Contexte et mémoire';
-  const panel = meeting ? <MeetingPanel meeting={meeting} /> : conversation ? <ConversationContext conv={conversation} /> : null;
+  const designing = !!conversation?.questionnaire;
+  const panelTitle = meeting ? 'Compte rendu' : designing ? 'Questionnaire proposé' : 'Contexte et mémoire';
+  const panel = meeting ? (
+    <MeetingPanel meeting={meeting} />
+  ) : conversation ? (
+    designing ? (
+      <QuestionnaireDesignPanel conv={conversation} />
+    ) : (
+      <ConversationContext conv={conversation} />
+    )
+  ) : null;
 
   return (
     <Card padding={0} style={{ height: 'calc(100dvh - 60px - 56px)', minHeight: 520, display: 'flex', flexDirection: 'row', overflow: 'hidden' }}>
@@ -65,7 +75,7 @@ export default function DiscussionsPage() {
       )}
 
       {hasThread && showPanel && (
-        <Box w={320} style={{ borderLeft: '1px solid var(--app-border)', flexShrink: 0, background: 'var(--app-surface-2)' }}>
+        <Box w={designing ? 400 : 320} style={{ borderLeft: '1px solid var(--app-border)', flexShrink: 0, background: 'var(--app-surface-2)' }}>
           <ScrollArea h="100%">
             <Box p="md">
               <Text fw={650} mb="md">
@@ -77,7 +87,7 @@ export default function DiscussionsPage() {
         </Box>
       )}
       {hasThread && !showPanel && (
-        <Drawer opened={detailsOpened} onClose={closeDetails} position="right" title={panelTitle} size={360}>
+        <Drawer opened={detailsOpened} onClose={closeDetails} position="right" title={panelTitle} size={designing ? 420 : 360}>
           {panel}
         </Drawer>
       )}

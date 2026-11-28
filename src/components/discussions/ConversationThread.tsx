@@ -10,6 +10,7 @@ import { MemoryList } from '@/components/domain/MemoryList';
 import { AgentAvatar, StatusBadge } from '@/components/ui';
 import { useStore } from '@/store';
 import { useAgentsMap } from '@/store/selectors';
+import { QuestionnaireDesignBar } from '@/components/diagnoskin/QuestionnaireDesign';
 import { DiscussionIdeas, EditorialPanel } from './EditorialPanel';
 import { Bubble, Composer, ThreadHeader, TypingIndicator } from './parts';
 
@@ -82,6 +83,7 @@ export function ConversationThread({ conv, onBack, onOpenDetails }: { conv: Conv
         </Stack>
       </ScrollArea>
       <EditorialPanel conv={conv} agentName={agent?.name ?? 'L’agent'} />
+      <QuestionnaireDesignBar conv={conv} />
       <ContextWarning conv={conv} agentName={agent?.name ?? 'L’agent'} />
       <Composer
         placeholder={`Écrire à ${agent?.name ?? 'l’agent'}…`}
