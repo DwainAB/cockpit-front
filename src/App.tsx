@@ -17,6 +17,12 @@ import CommunicationPage from '@/pages/CommunicationPage';
 import ContentDetailPage from '@/pages/ContentDetailPage';
 import NotFoundPage from '@/pages/NotFoundPage';
 import DraftPage from '@/pages/DraftPage';
+import PharmaciesPage from '@/pages/PharmaciesPage';
+import PharmacyDetailPage from '@/pages/PharmacyDetailPage';
+import DiagnoskinAnalyticsPage from '@/pages/DiagnoskinAnalyticsPage';
+import QuestionnairesPage from '@/pages/QuestionnairesPage';
+import QuestionnaireEditorPage from '@/pages/QuestionnaireEditorPage';
+import { EditorErrorBoundary } from '@/components/diagnoskin/EditorErrorBoundary';
 import NewDraftPage from '@/pages/NewDraftPage';
 
 /** Vérifie que le projet existe et, si demandé, qu'il possède le module. */
@@ -57,6 +63,15 @@ export default function App() {
             <Route element={<ProjectGuard module="communication" />}>
               <Route path="communication" element={<CommunicationPage />} />
               <Route path="communication/:contentId" element={<ContentDetailPage />} />
+            </Route>
+            <Route element={<ProjectGuard module="diagnoskin" />}>
+              <Route path="pharmacies" element={<PharmaciesPage />} />
+              <Route path="pharmacies/:pharmacyId" element={<PharmacyDetailPage />} />
+              <Route path="analyses" element={<DiagnoskinAnalyticsPage />} />
+              <Route path="questionnaires" element={<QuestionnairesPage />} />
+              <Route path="questionnaires/nouveau" element={<EditorErrorBoundary><QuestionnaireEditorPage /></EditorErrorBoundary>} />
+              <Route path="questionnaires/:questionnaireId" element={<EditorErrorBoundary key="voir"><QuestionnaireEditorPage /></EditorErrorBoundary>} />
+              <Route path="questionnaires/:questionnaireId/modifier" element={<EditorErrorBoundary><QuestionnaireEditorPage /></EditorErrorBoundary>} />
             </Route>
           </Route>
 

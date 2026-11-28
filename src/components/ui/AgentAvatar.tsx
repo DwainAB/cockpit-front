@@ -1,5 +1,5 @@
 import { Avatar, Group, Indicator, Text, Tooltip, type AvatarProps } from '@mantine/core';
-import { IconBriefcase, IconBrush, IconChartBar, IconChartDots, IconChartPie, IconCode, IconHeadset, IconHierarchy2, IconPalette, IconSeo, IconSpeakerphone, IconUser, IconWriting } from '@tabler/icons-react';
+import { IconBriefcase, IconBrush, IconChartBar, IconChartDots, IconChartPie, IconCode, IconHeadset, IconHierarchy2, IconPalette, IconPill, IconSeo, IconSpeakerphone, IconUser, IconWriting } from '@tabler/icons-react';
 import { specialtyLabel, type Agent, type AgentKind } from '@/core';
 import { useAgent } from '@/store/selectors';
 
@@ -15,6 +15,7 @@ export const agentIcon: Record<AgentKind, typeof IconCode> = {
   analyst: IconChartDots,
   communication: IconSpeakerphone,
   finance: IconChartPie,
+  pharmacist: IconPill,
   coordinator: IconHierarchy2,
 };
 

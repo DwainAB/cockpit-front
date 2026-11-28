@@ -13,6 +13,7 @@
     "build:questionnaire": "tsc -b && vite build --config vite.questionnaire.config.ts"
   },
   "dependencies": {
+    "@dagrejs/dagre": "^1.1.8",
     "@mantine/charts": "^7.17.8",
     "@mantine/core": "^7.17.8",
     "@mantine/dates": "^7.17.8",
@@ -22,6 +23,7 @@
     "@mantine/notifications": "^7.17.8",
     "@mantine/spotlight": "^7.17.8",
     "@tabler/icons-react": "^3.49.0",
+    "@xyflow/react": "^12.12.1",
     "dayjs": "^1.11.23",
     "immer": "^10.1.1",
     "react": "^18.3.1",

@@ -20,6 +20,10 @@ import {
   contentAction,
   createAgent,
   createConversation,
+  DomainError,
+  markQuestionnaireCreated,
+  openQuestionnaireConversation,
+  PROJECT_IDS,
   completeBuild,
   completeDesign,
   createDraft,
@@ -325,6 +329,17 @@ export const api = {
     confirmIdeas: (id: string, ideas: EditorialIdea[]) => call(post<Content[]>(`/conversations/${id}/editorial/confirm`, { ideas }), (ctx) => confirmEditorialIdeas(ctx, id, ideas)),
     /** Renvoie la discussion existante avec cet agent sur ce projet, ou en crée une. */
     create: (input: NewConversationInput) => call(post<Conversation>('/conversations', input), (ctx) => createConversation(ctx, input)),
+    /** Nouvelle discussion de conception d'un questionnaire Diagnoskin avec cet agent. */
+    startQuestionnaire: (agentId: string) =>
+      call(post<Conversation>('/diagnoskin/questionnaire-conversations', { agentId }), ({ db }) => openQuestionnaireConversation(db, PROJECT_IDS.diagnoskin, agentId)),
+    /** Crée dans Diagnoskin (inactif) la dernière version proposée par l'agent. */
+    createQuestionnaire: (id: string) =>
+      call(post<{ id: string; name: string }>(`/diagnoskin/questionnaire-conversations/${id}/create`), () => {
+        throw new DomainError('Diagnoskin n’est pas joignable en mode démo.', 409);
+      }),
+    /** Questionnaire créé depuis l'éditeur à partir de la proposition de la discussion. */
+    linkQuestionnaire: (id: string, created: { id: string; name: string }) =>
+      call(post<null>(`/diagnoskin/questionnaire-conversations/${id}/link`, created), ({ db }) => markQuestionnaireCreated(db, id, created)),
     /** Réponse de l'agent simulée côté serveur (ou localement), aucune IA n'est appelée. */
     send: (id: string, text: string, attachment?: ChatMessage['attachment']) =>
       call(post<ChatMessage>(`/conversations/${id}/messages`, { text, attachment }), (ctx) => sendMessage(ctx, id, text, attachment)),
